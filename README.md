@@ -4,7 +4,7 @@
 
 TeamBoard is a REST API that allows companies to search a shared technical knowledge base and lets platform administrators monitor API usage. It uses Django REST Framework, PostgreSQL, and JWT authentication.
 
-This project started from a supplied backend assignment template. I configured and ran the Docker environment, resolved a database port conflict, verified the endpoint behavior and permissions, tested the database records, and documented the results.
+This is a backend course project based on a provided starter implementation. I set up the Docker environment and PostgreSQL, tested the API endpoints and access controls, checked the saved query logs, and documented the setup.
 
 ## Features
 
@@ -43,7 +43,9 @@ Company has a one-to-one relationship with Django User and a one-to-many relatio
 
 Protected endpoints use the `Authorization: Bearer <access>` header. The generated API key is returned during registration/login, but protected routes currently authenticate with JWT.
 
-Import the [Postman collection](postman/TeamBoard.postman_collection.json) for request bodies, expected status codes, and automated response checks.
+For example, send `{"search": "select_related"}` to `POST /api/kb/query/` with a valid JWT to retrieve matching entries. The response includes the search term, match count and results.
+
+Import the [Postman collection](postman/TeamBoard.postman_collection.json) for request bodies, expected status codes and automated response checks.
 
 ## Getting started
 
@@ -114,10 +116,14 @@ For the Postman run, import the collection, set the `adminPassword` collection v
 
 The tests cover registration, duplicate usernames, login, missing or invalid authentication, matching and empty search results, invalid search input, and admin authorization. GitHub Actions also runs the automated tests using PostgreSQL.
 
-<details>
-<summary>View actual Postman and PostgreSQL test evidence</summary>
+### Postman results
 
-![Postman runner summary and authentication results](docs/postman-results-1.png)
+![Postman collection runner showing 16 passing assertions and zero failures](docs/postman-results-1.png)
+
+The screenshot is from the local Postman collection run.
+
+<details>
+<summary>Additional Postman results and database verification</summary>
 
 ![Postman runner query and admin permission results](docs/postman-results-2.png)
 
