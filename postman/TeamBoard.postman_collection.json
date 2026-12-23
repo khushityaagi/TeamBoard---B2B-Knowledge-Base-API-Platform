@@ -1,34 +1,15 @@
 {
   "info": {
+    "_postman_id": "be3671ea-9896-401a-a7bd-84c2ccc9bd5a",
     "name": "TeamBoard API",
     "description": "All scenarios from the brief. Run in order. Scenario 11 is a PGAdmin check (see README).",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58529994",
+    "_collection_link": "https://go.postman.co/collection/58529994-be3671ea-9896-401a-a7bd-84c2ccc9bd5a?source=collection_link"
   },
   "item": [
     {
       "name": "01. Register a new company (201)",
-      "request": {
-        "method": "POST",
-        "url": "{{baseUrl}}/api/auth/register/",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "auth": {
-          "type": "noauth"
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\",\n  \"company_name\": \"Acme Corp\",\n  \"email\": \"dev@acmecorp.com\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
       "event": [
         {
           "listen": "prerequest",
@@ -51,22 +32,18 @@
             ]
           }
         }
-      ]
-    },
-    {
-      "name": "02. Register duplicate username (400)",
+      ],
       "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "method": "POST",
-        "url": "{{baseUrl}}/api/auth/register/",
         "header": [
           {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "noauth"
-        },
         "body": {
           "mode": "raw",
           "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\",\n  \"company_name\": \"Acme Corp\",\n  \"email\": \"dev@acmecorp.com\"\n}",
@@ -75,8 +52,24 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register",
+            ""
+          ]
         }
       },
+      "response": []
+    },
+    {
+      "name": "02. Register duplicate username (400)",
       "event": [
         {
           "listen": "test",
@@ -87,32 +80,44 @@
             ]
           }
         }
-      ]
-    },
-    {
-      "name": "03. Login with valid credentials (200)",
+      ],
       "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "method": "POST",
-        "url": "{{baseUrl}}/api/auth/login/",
         "header": [
           {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "noauth"
-        },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\",\n  \"company_name\": \"Acme Corp\",\n  \"email\": \"dev@acmecorp.com\"\n}",
           "options": {
             "raw": {
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register",
+            ""
+          ]
         }
       },
+      "response": []
+    },
+    {
+      "name": "03. Login with valid credentials (200)",
       "event": [
         {
           "listen": "test",
@@ -126,22 +131,66 @@
             ]
           }
         }
-      ]
-    },
-    {
-      "name": "04. Login with wrong password (401)",
+      ],
       "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "method": "POST",
-        "url": "{{baseUrl}}/api/auth/login/",
         "header": [
           {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04. Login with wrong password (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
         "auth": {
           "type": "noauth"
         },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"wrong-password\"\n}",
@@ -150,8 +199,24 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login",
+            ""
+          ]
         }
       },
+      "response": []
+    },
+    {
+      "name": "05. Query KB without token (401)",
       "event": [
         {
           "listen": "test",
@@ -162,22 +227,18 @@
             ]
           }
         }
-      ]
-    },
-    {
-      "name": "05. Query KB without token (401)",
+      ],
       "request": {
+        "auth": {
+          "type": "noauth"
+        },
         "method": "POST",
-        "url": "{{baseUrl}}/api/kb/query/",
         "header": [
           {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "noauth"
-        },
         "body": {
           "mode": "raw",
           "raw": "{\"search\": \"jwt\"}",
@@ -186,51 +247,24 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/kb/query/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "kb",
+            "query",
+            ""
+          ]
         }
       },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('status is 401', () => pm.response.to.have.status(401));"
-            ]
-          }
-        }
-      ]
+      "response": []
     },
     {
       "name": "06. Query KB with results (200)",
-      "request": {
-        "method": "POST",
-        "url": "{{baseUrl}}/api/kb/query/",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{clientToken}}",
-              "type": "string"
-            }
-          ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\"search\": \"select_related\"}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      },
       "event": [
         {
           "listen": "test",
@@ -242,19 +276,8 @@
             ]
           }
         }
-      ]
-    },
-    {
-      "name": "07. Query KB with no matches (200, count 0)",
+      ],
       "request": {
-        "method": "POST",
-        "url": "{{baseUrl}}/api/kb/query/",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
         "auth": {
           "type": "bearer",
           "bearer": [
@@ -265,16 +288,39 @@
             }
           ]
         },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
-          "raw": "{\"search\": \"nothing-matches-this-xyz\"}",
+          "raw": "{\"search\": \"select_related\"}",
           "options": {
             "raw": {
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/kb/query/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "kb",
+            "query",
+            ""
+          ]
         }
       },
+      "response": []
+    },
+    {
+      "name": "07. Query KB with no matches (200, count 0)",
       "event": [
         {
           "listen": "test",
@@ -287,19 +333,8 @@
             ]
           }
         }
-      ]
-    },
-    {
-      "name": "08. Query KB with missing search field (400)",
+      ],
       "request": {
-        "method": "POST",
-        "url": "{{baseUrl}}/api/kb/query/",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
         "auth": {
           "type": "bearer",
           "bearer": [
@@ -310,16 +345,39 @@
             }
           ]
         },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
-          "raw": "{}",
+          "raw": "{\"search\": \"nothing-matches-this-xyz\"}",
           "options": {
             "raw": {
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/kb/query/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "kb",
+            "query",
+            ""
+          ]
         }
       },
+      "response": []
+    },
+    {
+      "name": "08. Query KB with missing search field (400)",
       "event": [
         {
           "listen": "test",
@@ -330,14 +388,8 @@
             ]
           }
         }
-      ]
-    },
-    {
-      "name": "09. Usage summary as CLIENT (403)",
+      ],
       "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/api/admin/usage-summary/",
-        "header": [],
         "auth": {
           "type": "bearer",
           "bearer": [
@@ -347,8 +399,40 @@
               "type": "string"
             }
           ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/kb/query/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "kb",
+            "query",
+            ""
+          ]
         }
       },
+      "response": []
+    },
+    {
+      "name": "09. Usage summary as CLIENT (403)",
       "event": [
         {
           "listen": "test",
@@ -359,33 +443,37 @@
             ]
           }
         }
-      ]
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{clientToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/usage-summary/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "usage-summary",
+            ""
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "10a. Setup - login as platform admin (200)",
-      "request": {
-        "method": "POST",
-        "url": "{{baseUrl}}/api/auth/login/",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "auth": {
-          "type": "noauth"
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"username\": \"{{adminUsername}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "description": "Create the admin first: see README, 'Create the platform admin'. Then set adminPassword in the collection variables."
-      },
       "event": [
         {
           "listen": "test",
@@ -397,26 +485,45 @@
             ]
           }
         }
-      ]
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{adminUsername}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login",
+            ""
+          ]
+        },
+        "description": "Create the admin first: see README, 'Create the platform admin'. Then set adminPassword in the collection variables."
+      },
+      "response": []
     },
     {
       "name": "10. Usage summary as ADMIN (200)",
-      "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/api/admin/usage-summary/",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{adminToken}}",
-              "type": "string"
-            }
-          ]
-        },
-        "description": "Scenario 11 is a manual check: after requests 06 and 07, run in PGAdmin: SELECT * FROM api_querylog ORDER BY id DESC;"
-      },
       "event": [
         {
           "listen": "test",
@@ -429,7 +536,35 @@
             ]
           }
         }
-      ]
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/usage-summary/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "usage-summary",
+            ""
+          ]
+        },
+        "description": "Scenario 11 is a manual check: after requests 06 and 07, run in PGAdmin: SELECT * FROM api_querylog ORDER BY id DESC;"
+      },
+      "response": []
     }
   ],
   "variable": [
@@ -450,15 +585,15 @@
       "value": "platformadmin"
     },
     {
+      "key": "adminToken",
+      "secret": true
+    },
+    {
       "key": "adminPassword",
       "value": ""
     },
     {
       "key": "clientToken",
-      "value": ""
-    },
-    {
-      "key": "adminToken",
       "value": ""
     }
   ]
